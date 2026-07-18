@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Profile - TripGenei AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#ffdbcd",
+                    "surface": "#faf8ff",
+                    "secondary-fixed": "#d8e2ff",
+                    "on-secondary-fixed": "#001a42",
+                    "surface-container-lowest": "#ffffff",
+                    "outline-variant": "#c3c6d7",
+                    "tertiary-container": "#bc4800",
+                    "background": "#faf8ff",
+                    "surface-variant": "#e1e2ed",
+                    "on-tertiary-container": "#ffede6",
+                    "on-background": "#191b23",
+                    "secondary-fixed-dim": "#adc6ff",
+                    "on-error-container": "#93000a",
+                    "outline": "#737686",
+                    "on-secondary": "#ffffff",
+                    "inverse-surface": "#2e3039",
+                    "secondary": "#0058be",
+                    "tertiary-fixed-dim": "#ffb596",
+                    "surface-container-high": "#e7e7f3",
+                    "surface-tint": "#0053db",
+                    "on-tertiary-fixed": "#360f00",
+                    "primary-fixed": "#dbe1ff",
+                    "on-primary-container": "#eeefff",
+                    "secondary-container": "#2170e4",
+                    "primary-container": "#2563eb",
+                    "on-primary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "surface-container-low": "#f3f3fe",
+                    "surface-bright": "#faf8ff",
+                    "inverse-on-surface": "#f0f0fb",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed": "#00174b",
+                    "on-secondary-container": "#fefcff",
+                    "surface-container": "#ededf9",
+                    "on-surface": "#191b23",
+                    "primary": "#004ac6",
+                    "tertiary": "#943700",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "surface-container-highest": "#e1e2ed",
+                    "on-secondary-fixed-variant": "#004395",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "inverse-primary": "#b4c5ff",
+                    "on-surface-variant": "#434655",
+                    "surface-dim": "#d9d9e5",
+                    "error": "#ba1a1a",
+                    "error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "24px",
+                    "base": "4px",
+                    "lg": "48px",
+                    "xs": "8px",
+                    "margin-desktop": "64px",
+                    "margin-mobile": "20px",
+                    "xl": "80px",
+                    "gutter": "24px",
+                    "sm": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Poppins"],
+                    "label-md": ["Poppins"],
+                    "body-md": ["Inter"],
+                    "headline-lg-mobile": ["Poppins"],
+                    "button": ["Poppins"],
+                    "headline-xl": ["Poppins"],
+                    "body-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-lg": ["Poppins"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "button": ["16px", {"lineHeight": "1", "fontWeight": "500"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0px 20px 40px rgba(37, 99, 235, 0.08);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0px 30px 60px rgba(37, 99, 235, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .btn-gradient {
+            background: linear-gradient(135deg, #2563EB, #4F46E5);
+            transition: all 0.2s ease;
+        }
+        .btn-gradient:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+        .pulse-active {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+        body {
+            background-color: #F8FAFC;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- TopNavBar -->
+<nav class="bg-white/70 backdrop-blur-xl rounded-full mt-4 mx-auto w-[95%] max-w-7xl sticky top-4 z-50 border border-white/20 shadow-[0px_20px_40px_rgba(37,99,235,0.08)] flex justify-between items-center px-8 py-3">
+<div class="flex items-center gap-2">
+<span class="text-headline-md font-headline-md font-bold tracking-tight text-primary">TripGenei AI</span>
+</div>
+<div class="hidden md:flex items-center gap-lg">
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Features</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">About</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Saved Trips</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1 text-label-md font-label-md" href="#">Profile</a>
+</div>
+<button class="btn-gradient text-white px-6 py-2 rounded-full font-button text-button shadow-sm">Start Planning</button>
+</nav>
+<main class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-xl">
+<!-- Profile Header Section -->
+<section class="mb-xl">
+<div class="glass-card rounded-xl p-md md:p-lg flex flex-col md:flex-row items-center gap-md relative overflow-hidden">
+<!-- Subtle Background Ornament -->
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-primary/5 rounded-full blur-3xl"></div>
+<!-- Avatar Container -->
+<div class="relative group">
+<div class="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-white shadow-lg">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a modern, stylish traveler in their early 30s with a warm and approachable smile. The lighting is bright and soft, typical of high-end Apple-inspired photography, against a clean, minimalist light blue background that complements the brand's primary color palette. The aesthetic is sharp, clean, and sophisticated." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-7IgWa5w4vuk1CjpSD-_AfTZMyCyN3Aq1DoshdYBj6ZmvkYWT_EPhc9creogWnmMS-gWwy5xiYkxGbkmajYLHjgv3KBIy6MQzNQRqj1eWmSkt5lX40ww2do5ccxILbk_8a7e1nnyYOQ1FGivY_rzVPhx9AZJfqiT_y3XiPget3iuKVnkWK0ZgP34hpafcJj7XGMKidi7MGhZaNI62gIivtPZlbjHpc9uvFCk8pgnv_BTk-HPnTaS1ef6NtwreyYWqGq92P7kOuQM"/>
+</div>
+<button class="absolute bottom-1 right-1 bg-white p-2 rounded-full shadow-md text-primary hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-md">edit</span>
+</button>
+</div>
+<!-- Identity Info -->
+<div class="flex-1 text-center md:text-left">
+<h1 class="text-headline-lg font-headline-lg text-on-surface mb-xs">Alex Rivera</h1>
+<p class="text-body-md text-on-surface-variant flex items-center justify-center md:justify-start gap-2">
+<span class="material-symbols-outlined text-sm">mail</span>
+                        alex.rivera@explorer.com
+                    </p>
+<div class="mt-sm flex flex-wrap justify-center md:justify-start gap-xs">
+<span class="bg-secondary/10 text-secondary px-4 py-1 rounded-full text-label-md font-label-md flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary pulse-active"></span>
+                            Pro Member
+                        </span>
+<button class="text-on-surface-variant hover:text-primary flex items-center gap-1 transition-colors text-label-md font-label-md">
+<span class="material-symbols-outlined text-md">settings</span>
+                            Settings
+                        </button>
+<button class="text-error hover:opacity-75 flex items-center gap-1 transition-colors text-label-md font-label-md">
+<span class="material-symbols-outlined text-md">logout</span>
+                            Logout
+                        </button>
+</div>
+</div>
+<!-- Stats Panel (Integrated Bento Style) -->
+<div class="grid grid-cols-2 gap-sm w-full md:w-auto">
+<div class="bg-primary-container/10 p-md rounded-xl text-center border border-primary/10">
+<div class="text-headline-md font-headline-md text-primary">24</div>
+<div class="text-label-md font-label-md text-on-primary-fixed-variant">Trips Planned</div>
+</div>
+<div class="bg-tertiary-container/10 p-md rounded-xl text-center border border-tertiary/10">
+<div class="text-headline-md font-headline-md text-tertiary">12</div>
+<div class="text-label-md font-label-md text-on-tertiary-fixed-variant">Countries</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Profile Body: Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-md">
+<!-- Travel Preferences (Editable) -->
+<section class="lg:col-span-2">
+<div class="glass-card rounded-xl p-md h-full">
+<div class="flex justify-between items-center mb-md">
+<h2 class="text-headline-md font-headline-md text-on-surface">Travel Preferences</h2>
+<button class="text-primary font-label-md text-label-md hover:underline">Edit All</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="space-y-sm">
+<label class="block text-label-md font-label-md text-on-surface-variant">Primary Style</label>
+<div class="p-sm bg-surface-container-low rounded-lg border border-outline-variant/30 flex items-center justify-between">
+<span class="text-body-md">Sustainable &amp; Eco-Tourism</span>
+<span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+</div>
+</div>
+<div class="space-y-sm">
+<label class="block text-label-md font-label-md text-on-surface-variant">Pace of Travel</label>
+<div class="p-sm bg-surface-container-low rounded-lg border border-outline-variant/30 flex items-center justify-between">
+<span class="text-body-md">Balanced (Mix of chill &amp; activity)</span>
+<span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+</div>
+</div>
+<div class="space-y-sm">
+<label class="block text-label-md font-label-md text-on-surface-variant">Budget Range</label>
+<div class="p-sm bg-surface-container-low rounded-lg border border-outline-variant/30 flex items-center justify-between">
+<span class="text-body-md">Luxury Boutique ($500+/day)</span>
+<span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+</div>
+</div>
+<div class="space-y-sm">
+<label class="block text-label-md font-label-md text-on-surface-variant">Interests</label>
+<div class="flex flex-wrap gap-2 pt-2">
+<span class="px-3 py-1 bg-primary/5 text-primary rounded-full text-sm border border-primary/10">Architecture</span>
+<span class="px-3 py-1 bg-primary/5 text-primary rounded-full text-sm border border-primary/10">Local Food</span>
+<span class="px-3 py-1 bg-primary/5 text-primary rounded-full text-sm border border-primary/10">Hiking</span>
+<span class="px-3 py-1 bg-primary/5 text-primary rounded-full text-sm border border-primary/10">+ Add</span>
+</div>
+</div>
+</div>
+<!-- AI Insights Component -->
+<div class="mt-lg p-md bg-gradient-to-br from-primary-container/10 to-secondary-container/5 rounded-xl border border-primary/10 relative overflow-hidden">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<h3 class="text-label-md font-label-md text-primary uppercase tracking-wider">AI Analysis</h3>
+</div>
+<p class="text-body-sm text-on-surface-variant leading-relaxed">
+                            Based on your previous 24 trips, TripGenei AI notices a preference for coastal cities with rich historical centers. We recommend looking into Lisbon or Kyoto for your next adventure.
+                        </p>
+</div>
+</div>
+</section>
+<!-- Favorite Destinations List -->
+<section class="lg:col-span-1">
+<div class="glass-card rounded-xl p-md h-full">
+<div class="flex justify-between items-center mb-md">
+<h2 class="text-headline-md font-headline-md text-on-surface">Favorites</h2>
+<span class="material-symbols-outlined text-on-surface-variant">favorite</span>
+</div>
+<div class="space-y-md">
+<!-- Destination Item -->
+<div class="group flex items-center gap-sm cursor-pointer">
+<div class="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform" data-alt="A cinematic wide-angle shot of the Amalfi Coast in Italy during the golden hour. The image features colorful cliffside villas overlooking the sparkling azure Mediterranean sea. The lighting is warm and ethereal, capturing the essence of high-end travel photography with vibrant blues and oranges. Minimalist and professional style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCd2VDd6jXS26e3GZnW3278S6dn4hQ6m7Ol7bty5t8dp-abNNZSSKtly0CTrgMxXzb0Ynqw23VXOserm93Fm81p8bFwAx3mYrCMIFW2fsrf9J7LFClA4qf8a2TtEuijgNkyy903UeO6CBSzgrpbG1LVBML_0myB1N33-YtBLzDsLswhHV5Z_m_3c1eT2WCquu4kecCro0VS-S3sfO3MuX_mW3nlX6DciLUKBolehIxG6QQeJiF7AhBzkQxKGe7jHZHNMfnqgADr6Dc"/>
+</div>
+<div class="flex-1 border-b border-outline-variant/30 pb-sm">
+<h4 class="font-headline-md text-body-md text-on-surface">Amalfi Coast</h4>
+<p class="text-body-sm text-on-surface-variant">Italy • Summer 2023</p>
+</div>
+<span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</div>
+<!-- Destination Item -->
+<div class="group flex items-center gap-sm cursor-pointer">
+<div class="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform" data-alt="A serene morning view of a traditional Zen temple in Kyoto, Japan, surrounded by vibrant red autumn maple leaves. The composition is clean and balanced, with soft natural light filtering through the trees. The aesthetic is calm, sophisticated, and minimalist, emphasizing the deep reds and neutral wood tones of the architecture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAngDLehjZTao9A82AL1wRP41bc5iRbh8VyGh6QxRyicR8F5vhVNJCKYC71elEYI6di2W7JCOey-LHYj_8ZNbpQrCt8NWDmvaSAJCM9ojjdYPsExCD1nwAPLtrX3C1nqqg7Nt_S_XEMr7tWqFZTl8CLW2RIrUw87kelT3eDl7tfFuKBGwYt1tNrRHDMRmMLRvMgnd-K42auIirKelbC6DxjBdBt3ogO4r-ugH7o4KhLWd3ce601UDgBTpnajz-ewMVMsdYqhgrHlww"/>
+</div>
+<div class="flex-1 border-b border-outline-variant/30 pb-sm">
+<h4 class="font-headline-md text-body-md text-on-surface">Kyoto</h4>
+<p class="text-body-sm text-on-surface-variant">Japan • Autumn 2023</p>
+</div>
+<span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</div>
+<!-- Destination Item -->
+<div class="group flex items-center gap-sm cursor-pointer">
+<div class="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform" data-alt="A modern architectural shot of the Swiss Alps with a luxurious glass-walled mountain resort reflecting the snow-capped peaks. The scene is bright and airy with high-key lighting, capturing a sense of high-performance technical sophistication. Colors are primarily icy whites, crystal blues, and deep obsidian glass." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCu8VUVa2IeD5QSdM0AOOd-AxgGMjo4sGWIOatWeZlG4fVH75wPTdiTdgJv6pwPa8CYouBwcfH7LiwvRfNzchAKtYbHSxhM0EvPC5UG79tESXZfDJREIKsicIR3PeNp7MjZ0emkVbAcBZXY1JWwNobsiLZeHI2kaEno86FMgVIR15izQ4qHBFAoFBkxIXkOHiWK_sUanUSocZVmp2N76RBb-Nz_7RCIHkh3dDvaoMG1MtIpwxFOIe886LZwhN3Gl0ftEd0DCeCXQSs"/>
+</div>
+<div class="flex-1 border-b border-outline-variant/30 pb-sm">
+<h4 class="font-headline-md text-body-md text-on-surface">Zermatt</h4>
+<p class="text-body-sm text-on-surface-variant">Switzerland • Winter 2022</p>
+</div>
+<span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</div>
+</div>
+<button class="w-full mt-lg py-2 border border-primary/20 text-primary font-button text-button rounded-xl hover:bg-primary/5 transition-colors">
+                        View All Favorites
+                    </button>
+</div>
+</section>
+</div>
+<!-- Recent Activity Chart / Interaction -->
+<section class="mt-lg">
+<div class="glass-card rounded-xl p-md">
+<h2 class="text-headline-md font-headline-md text-on-surface mb-md">Planning Activity</h2>
+<div class="h-48 w-full relative">
+<!-- Simple SVG "Professional Chart" -->
+<svg class="w-full h-full" viewbox="0 0 800 200">
+<defs>
+<lineargradient id="areaGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#2563EB" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#2563EB" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,150 Q100,140 200,80 T400,100 T600,40 T800,60 L800,200 L0,200 Z" fill="url(#areaGradient)"></path>
+<path d="M0,150 Q100,140 200,80 T400,100 T600,40 T800,60" fill="none" stroke="#2563EB" stroke-width="3"></path>
+<!-- Chart Points -->
+<circle class="hover:scale-150 transition-transform" cx="200" cy="80" fill="#2563EB" r="5"></circle>
+<circle class="hover:scale-150 transition-transform" cx="400" cy="100" fill="#2563EB" r="5"></circle>
+<circle class="hover:scale-150 transition-transform" cx="600" cy="40" fill="#2563EB" r="5"></circle>
+</svg>
+<div class="flex justify-between text-label-md font-label-md text-on-surface-variant mt-2">
+<span>Jan</span><span>Mar</span><span>Jun</span><span>Sep</span><span>Dec</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface border-t border-outline-variant/30 w-full mt-xl">
+<div class="max-w-7xl mx-auto px-margin-desktop py-lg flex flex-col md:flex-row justify-between items-center gap-md">
+<div class="flex flex-col items-center md:items-start gap-2">
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface">TripGenei AI</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">© 2024 TripGenei AI. All rights reserved.</span>
+</div>
+<div class="flex gap-md">
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Contact Support</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Press Kit</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple Micro-interactions
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                // Add a very subtle light follow effect would go here if using custom shader
+            });
+        });
+    </script>
+</body></html>

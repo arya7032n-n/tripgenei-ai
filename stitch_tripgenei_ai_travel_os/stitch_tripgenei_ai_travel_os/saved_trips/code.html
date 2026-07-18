@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TripGenei AI - Saved Trips</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#ffdbcd",
+                    "surface": "#faf8ff",
+                    "secondary-fixed": "#d8e2ff",
+                    "on-secondary-fixed": "#001a42",
+                    "surface-container-lowest": "#ffffff",
+                    "outline-variant": "#c3c6d7",
+                    "tertiary-container": "#bc4800",
+                    "background": "#faf8ff",
+                    "surface-variant": "#e1e2ed",
+                    "on-tertiary-container": "#ffede6",
+                    "on-background": "#191b23",
+                    "secondary-fixed-dim": "#adc6ff",
+                    "on-error-container": "#93000a",
+                    "outline": "#737686",
+                    "on-secondary": "#ffffff",
+                    "inverse-surface": "#2e3039",
+                    "secondary": "#0058be",
+                    "tertiary-fixed-dim": "#ffb596",
+                    "surface-container-high": "#e7e7f3",
+                    "surface-tint": "#0053db",
+                    "on-tertiary-fixed": "#360f00",
+                    "primary-fixed": "#dbe1ff",
+                    "on-primary-container": "#eeefff",
+                    "secondary-container": "#2170e4",
+                    "primary-container": "#2563eb",
+                    "on-primary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "surface-container-low": "#f3f3fe",
+                    "surface-bright": "#faf8ff",
+                    "inverse-on-surface": "#f0f0fb",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed": "#00174b",
+                    "on-secondary-container": "#fefcff",
+                    "surface-container": "#ededf9",
+                    "on-surface": "#191b23",
+                    "primary": "#004ac6",
+                    "tertiary": "#943700",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "surface-container-highest": "#e1e2ed",
+                    "on-secondary-fixed-variant": "#004395",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "inverse-primary": "#b4c5ff",
+                    "on-surface-variant": "#434655",
+                    "surface-dim": "#d9d9e5",
+                    "error": "#ba1a1a",
+                    "error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "24px",
+                    "base": "4px",
+                    "lg": "48px",
+                    "xs": "8px",
+                    "margin-desktop": "64px",
+                    "margin-mobile": "20px",
+                    "xl": "80px",
+                    "gutter": "24px",
+                    "sm": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Poppins"],
+                    "label-md": ["Poppins"],
+                    "body-md": ["Inter"],
+                    "headline-lg-mobile": ["Poppins"],
+                    "button": ["Poppins"],
+                    "headline-xl": ["Poppins"],
+                    "body-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-lg": ["Poppins"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "button": ["16px", {"lineHeight": "1", "fontWeight": "500"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #faf8ff; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-top: 1px solid rgba(255, 255, 255, 0.5);
+            border-left: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+        }
+        .gradient-button {
+            background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .trip-card:hover .card-overlay {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-background min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<nav class="bg-white/70 backdrop-blur-xl rounded-full mt-4 mx-auto w-[95%] max-w-7xl sticky top-4 border border-white/20 shadow-[0px_20px_40px_rgba(37,99,235,0.08)] flex justify-between items-center px-8 py-3 z-50">
+<div class="text-headline-md font-headline-md font-bold tracking-tight text-primary">
+            TripGenei AI
+        </div>
+<div class="hidden md:flex items-center gap-md">
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Features</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">About</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1 text-label-md font-label-md" href="#">Saved Trips</a>
+</div>
+<button class="gradient-button text-white px-6 py-2.5 rounded-full text-button font-button hover:scale-105 active:scale-95 transition-all duration-200">
+            Start Planning
+        </button>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow max-w-7xl mx-auto w-full px-margin-mobile md:px-margin-desktop py-xl">
+<!-- Header & Search -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-lg">
+<div class="space-y-base">
+<h1 class="text-headline-xl font-headline-xl text-on-background">Your Saved Journeys</h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-lg">Revisit your dream itineraries and continue where you left off.</p>
+</div>
+<!-- Modern Search Bar -->
+<div class="relative w-full md:w-80 group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors" data-icon="search">search</span>
+<input class="w-full pl-12 pr-4 py-3 bg-white border border-outline/10 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all placeholder:text-outline-variant" id="trip-search" placeholder="Search destinations..." type="text"/>
+</div>
+</div>
+<!-- Trips Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md" id="trips-grid">
+<!-- Card 1 -->
+<div class="trip-card glass-card overflow-hidden flex flex-col group hover:shadow-[0px_20px_40px_rgba(37,99,235,0.08)] hover:-translate-y-1 transition-all duration-300">
+<div class="relative h-48 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="A cinematic, wide-angle shot of the Amalfi Coast in Italy during a golden sunset. The warm, orange light reflects off the deep blue Mediterranean Sea and illuminates the colorful pastel buildings clinging to the rugged cliffs. The aesthetic is clean, high-end, and vibrant, fitting a premium travel application with a focus on luxury and beauty." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAalpKfQ-tkC3X7pMUXa0i6g0tmoMtSfalepHOQPDI7ldCyiIf_P7hk4p31_HAAvh6IHDa_I4s49IWiUHmmjGwp78iMdUiFiGuESReQDk1IbEiyQ5Q0c8FBAYoyPS5lvXVmot8UMR97Q_lpfU9F2hZ1HJckIA9PFIMLJwVKQSLaJBRzg7sLYax5nxcL8WMjPfapOXAzrVRHWrDT0iFgOwNG9T54EJP1JdCgkZe2I2dqsrnu8PsTPRhOuRvK5D9EPBdYNRt9UimdT1I')"></div>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-label-md font-label-md text-primary">
+                        $2,400
+                    </div>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="text-headline-md font-headline-md text-on-surface">Amalfi Coast, Italy</h3>
+<button class="text-outline-variant hover:text-error transition-colors p-1" title="Delete Trip">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant mb-md">
+<span class="material-symbols-outlined text-body-sm" data-icon="calendar_today">calendar_today</span>
+<p class="text-body-sm font-body-sm">Oct 12 - Oct 20, 2024</p>
+</div>
+<div class="mt-auto flex gap-base">
+<button class="flex-1 gradient-button text-white py-2.5 rounded-lg text-button font-button hover:opacity-90 transition-opacity">
+                            View Trip
+                        </button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="trip-card glass-card overflow-hidden flex flex-col group hover:shadow-[0px_20px_40px_rgba(37,99,235,0.08)] hover:-translate-y-1 transition-all duration-300">
+<div class="relative h-48 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="A modern, high-tech cityscape of Tokyo at night, showing the vibrant neon lights of Shibuya Crossing. Shimmering billboards in electric blues and magentas cast reflections on the wet asphalt. The style is crisp and futuristic, evoking a sense of fast-paced urban energy and advanced technology, consistent with an AI-driven travel brand." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCKdWmJ_M4pVikV1-Lq_m31Fz1v4EUDUpYNqqaYC6F_G3lY9ZyOdW-TwwWfD63_t3SPQkpKcHUIOSymtPo0GiWaNdpjs8ZxUm6pYxPyvUP3z9zaDdimMlPChtEJWIux2NLcatmZ8aKRgCeoOzxXiWsjuxaWbx7JVDQievMP0ilDhMT14WWEzWdG6OWIkpJngC59gdLd_tUg_uXflXUuC4XfHz4468-a4QVc7ao1N1ca5NrXoQRbEVOBCEIy7KQwA80QDXwd8EKgyZE')"></div>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-label-md font-label-md text-primary">
+                        $3,150
+                    </div>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="text-headline-md font-headline-md text-on-surface">Tokyo Discovery</h3>
+<button class="text-outline-variant hover:text-error transition-colors p-1" title="Delete Trip">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant mb-md">
+<span class="material-symbols-outlined text-body-sm" data-icon="calendar_today">calendar_today</span>
+<p class="text-body-sm font-body-sm">Nov 05 - Nov 15, 2024</p>
+</div>
+<div class="mt-auto flex gap-base">
+<button class="flex-1 gradient-button text-white py-2.5 rounded-lg text-button font-button hover:opacity-90 transition-opacity">
+                            View Trip
+                        </button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="trip-card glass-card overflow-hidden flex flex-col group hover:shadow-[0px_20px_40px_rgba(37,99,235,0.08)] hover:-translate-y-1 transition-all duration-300">
+<div class="relative h-48 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="A breathtaking landscape of the Swiss Alps, featuring snow-capped peaks against a crystal-clear blue sky. In the foreground, a charming wooden mountain chalet is nestled among lush green meadows with wildflowers. The lighting is bright and airy, creating a serene and pristine atmosphere that feels expansive and peaceful." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDHHMYKNaV4ZMBLs5-xg5kGd629joFtj2_OFGXi-08VE_n0pdIftaHxN3bdp_K3SjWrDhMOY_o9m-2SG82ZWRQPoUAzaKd0fMTBtY2K-dubIIcmaPyDrR7aNq0O6bqRWilPATOETdL9O9PcxwyS6hjhX8iCvLfB6qv7sfN_yS0SLafTs6q3hFFCn2pYAoaOI0aZ3-LSN9ImwasVobT7Lb0RmSvWELNw0vttVnPwRB8-B4lrs4t4UWyMsRHCoMpjXDwWiH64pxujDY8')"></div>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-label-md font-label-md text-primary">
+                        $1,850
+                    </div>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="text-headline-md font-headline-md text-on-surface">Swiss Alps Retreat</h3>
+<button class="text-outline-variant hover:text-error transition-colors p-1" title="Delete Trip">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant mb-md">
+<span class="material-symbols-outlined text-body-sm" data-icon="calendar_today">calendar_today</span>
+<p class="text-body-sm font-body-sm">Dec 20 - Dec 28, 2024</p>
+</div>
+<div class="mt-auto flex gap-base">
+<button class="flex-1 gradient-button text-white py-2.5 rounded-lg text-button font-button hover:opacity-90 transition-opacity">
+                            View Trip
+                        </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Empty State (Hidden by default, shown via JS if needed) -->
+<div class="hidden flex-col items-center justify-center py-xl text-center" id="empty-state">
+<div class="w-64 h-64 mb-lg relative">
+<div class="absolute inset-0 bg-primary/5 rounded-full animate-pulse"></div>
+
+</div>
+<h2 class="text-headline-lg font-headline-lg text-on-surface mb-base">No trips saved yet</h2>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-md mb-lg">
+                Your future adventures are waiting. Use our AI to plan your next perfect getaway in seconds.
+            </p>
+<button class="gradient-button text-white px-xl py-4 rounded-full text-button font-button hover:scale-105 active:scale-95 transition-all duration-200">
+                Plan My First Trip
+            </button>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface border-t border-outline-variant/30 w-full mt-xl">
+<div class="max-w-7xl mx-auto px-margin-desktop py-lg flex flex-col md:flex-row justify-between items-center gap-md">
+<div class="text-headline-sm font-headline-sm font-bold text-on-surface">
+                TripGenei AI
+            </div>
+<div class="flex flex-wrap justify-center gap-md">
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Contact Support</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Press Kit</a>
+</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">
+                © 2024 TripGenei AI. All rights reserved.
+            </div>
+</div>
+</footer>
+<script>
+        // Simple search filtering logic
+        const searchInput = document.getElementById('trip-search');
+        const tripsGrid = document.getElementById('trips-grid');
+        const emptyState = document.getElementById('empty-state');
+        const tripCards = document.querySelectorAll('.trip-card');
+
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            let visibleCount = 0;
+
+            tripCards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                if (title.includes(term)) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            if (visibleCount === 0) {
+                tripsGrid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+            } else {
+                tripsGrid.classList.remove('hidden');
+                emptyState.classList.add('hidden');
+                emptyState.classList.remove('flex');
+            }
+        });
+
+        // Mock Delete Functionality
+        document.querySelectorAll('[title="Delete Trip"]').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                if(confirm('Are you sure you want to delete this trip itinerary?')) {
+                    const card = this.closest('.trip-card');
+                    card.style.opacity = '0';
+                    card.style.transform = 'scale(0.9)';
+                    setTimeout(() => {
+                        card.remove();
+                        // Re-check if grid is empty after removal
+                        if (document.querySelectorAll('.trip-card').length === 0) {
+                            tripsGrid.classList.add('hidden');
+                            emptyState.classList.remove('hidden');
+                            emptyState.classList.add('flex');
+                        }
+                    }, 300);
+                }
+            });
+        });
+    </script>
+</body></html>

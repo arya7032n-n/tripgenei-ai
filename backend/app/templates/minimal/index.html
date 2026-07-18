@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TripGenei AI Premium Travel Book</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base Reset */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        /* Typography Variables & CSS Setup */
+        :root {
+            --color-bg: #FCFBF9; /* Very subtle warm off-white for luxury feel */
+            --color-text: #1a1a1a;
+            --color-accent: #B28F50; /* Elegant gold/bronze */
+            --color-secondary: #555555;
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text);
+            background-color: white;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Page Layout Settings for PDF (Continuous Print) */
+        @page {
+            margin: 0;
+        }
+
+        .document-container {
+            width: 800px; /* Fixed width for single page generation */
+            background-color: var(--color-bg);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .section {
+            padding: 30mm 20mm;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+
+
+        /* Branding Overlay (Absolute positioned on pages) */
+        .brand-header {
+            position: absolute;
+            top: 15mm;
+            left: 20mm;
+            right: 20mm;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            padding-bottom: 5mm;
+            font-family: var(--font-display);
+        }
+        
+        .brand-header .logo {
+            font-weight: 700;
+            font-size: 14pt;
+            letter-spacing: 2px;
+            color: var(--color-text);
+            text-transform: uppercase;
+        }
+
+        .brand-header .subtitle-brand {
+            font-family: var(--font-body);
+            font-size: 8pt;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--color-secondary);
+        }
+
+        /* Cover Page Styling */
+        .cover-page {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border: 8mm solid white; /* Thick white border for frame effect */
+            background-color: var(--color-bg);
+            min-height: 800px;
+        }
+
+        .cover-page .brand-logo-large {
+            font-family: var(--font-display);
+            font-size: 24pt;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 40mm;
+            text-transform: uppercase;
+            color: var(--color-accent);
+        }
+
+        .cover-page .title-container {
+            width: 100%;
+            /* Container queries for dynamic text resizing */
+            container-type: inline-size;
+            container-name: title-box;
+            margin-bottom: 10mm;
+        }
+
+        .cover-page .destination-title {
+            font-family: var(--font-display);
+            /* Dynamic sizing that won't break bounds */
+            font-size: clamp(30pt, 10cqw, 70pt); 
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 5mm;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-text);
+            word-wrap: break-word;
+            padding: 0 10mm;
+        }
+
+        .cover-page .report-subtitle {
+            font-family: var(--font-body);
+            font-size: 12pt;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            color: var(--color-secondary);
+            margin-bottom: 20mm;
+        }
+
+        .cover-page .generated-by {
+            position: absolute;
+            bottom: 25mm;
+            font-family: var(--font-body);
+            font-size: 9pt;
+            letter-spacing: 2px;
+            color: var(--color-secondary);
+            text-transform: uppercase;
+            border-top: 1px solid var(--color-accent);
+            padding-top: 5mm;
+            width: 60mm;
+        }
+
+        /* Content Pages */
+        .content-area {
+            margin-top: 15mm; /* Space for the brand header */
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 5mm;
+        }
+
+        h1.section-title {
+            font-family: var(--font-display);
+            font-size: 32pt;
+            font-weight: 400;
+            color: var(--color-text);
+            margin-bottom: 10mm;
+            border-bottom: 2px solid var(--color-accent);
+            padding-bottom: 4mm;
+            display: inline-block;
+        }
+
+        h2.subsection-title {
+            font-family: var(--font-display);
+            font-size: 20pt;
+            font-weight: 400;
+            color: var(--color-text);
+            margin-top: 8mm;
+            margin-bottom: 4mm;
+        }
+
+        h3.minor-title {
+            font-family: var(--font-body);
+            font-size: 11pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--color-accent);
+            margin-bottom: 2mm;
+        }
+
+        p {
+            font-size: 13.5pt;
+            margin-bottom: 5mm;
+            color: var(--color-secondary);
+            text-align: justify;
+            line-height: 1.8;
+        }
+
+        /* Data Grids & Layouts */
+        .data-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10mm;
+            margin-bottom: 5mm;
+        }
+
+        .data-box {
+            background-color: white;
+            padding: 8mm;
+            border: 1px solid rgba(0,0,0,0.05);
+            border-left: 3px solid var(--color-accent);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        .data-box h4 {
+            font-family: var(--font-display);
+            font-size: 18pt;
+            margin-bottom: 3mm;
+            color: var(--color-text);
+        }
+
+        /* Lists */
+        ul {
+            margin-left: 5mm;
+            margin-bottom: 6mm;
+        }
+        
+        li {
+            font-size: 13pt;
+            color: var(--color-secondary);
+            margin-bottom: 4mm;
+            padding-left: 2mm;
+            line-height: 1.6;
+        }
+
+        /* Itinerary Timeline Styling */
+        .timeline {
+            position: relative;
+            margin-top: 5mm;
+            padding-left: 8mm;
+            border-left: 2px solid var(--color-accent);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 12mm; /* Increased to fill space */
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -10mm; /* Overlap the border */
+            top: 1.5mm;
+            width: 4mm;
+            height: 4mm;
+            border-radius: 50%;
+            background-color: var(--color-bg);
+            border: 2px solid var(--color-accent);
+        }
+
+        .time-label {
+            font-family: var(--font-body);
+            font-size: 10pt;
+            font-weight: 700;
+            color: var(--color-accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 2mm;
+        }
+
+        .activity-title {
+            font-family: var(--font-display);
+            font-size: 20pt;
+            color: var(--color-text);
+            margin-bottom: 3mm;
+        }
+
+        .activity-desc {
+            font-size: 13pt;
+            line-height: 1.8;
+        }
+
+        /* Card Layout for lists to fill space */
+        .card-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8mm;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10mm;
+        }
+
+        /* Avoid breaking inside important blocks (ignored in single-page mode but kept for safety) */
+        .avoid-break {
+            break-inside: avoid;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="document-container">
+    <!-- SECTION 1: COVER PAGE -->
+    <div class="section cover-page">
+        <div class="brand-logo-large">TripGenei AI</div>
+        
+        <div class="title-container">
+            <h1 class="destination-title">{{ plan.destination | default('The Journey') }}</h1>
+        </div>
+        
+        <div class="report-subtitle">A Curated Travel Experience</div>
+        
+        <div class="generated-by">
+            Prepared exclusively for you
+        </div>
+    </div>
+
+
+    <!-- SECTION 2: EXECUTIVE SUMMARY -->
+    <div class="section">
+        <div class="brand-header">
+            <div class="logo">TripGenei AI</div>
+            <div class="subtitle-brand">{{ plan.destination | default('Destination') }} Overview</div>
+        </div>
+        
+        <div class="content-area">
+            <h1 class="section-title">The Prelude</h1>
+            
+            <p style="font-size: 12pt; font-family: var(--font-display); font-style: italic; margin-bottom: 10mm; color: var(--color-text); line-height: 1.8;">
+                {{ plan.final_recommendation | default('A thoughtfully curated itinerary designed to provide an unforgettable experience.') }}
+            </p>
+
+            <div class="data-grid">
+                <div class="data-box">
+                    <h3 class="minor-title">Travel Style</h3>
+                    <h4>{{ plan.travelStyle | default('Balanced') }}</h4>
+                </div>
+                <div class="data-box">
+                    <h3 class="minor-title">Budget Profile</h3>
+                    <h4>{{ plan.budget | default('Flexible') }}</h4>
+                </div>
+            </div>
+
+            <h2 class="subsection-title">Why This Destination</h2>
+            <p style="font-size: 11.5pt; line-height: 1.8;">{{ plan.why_selected | default('Selected based on your unique travel preferences and desired style.') }}</p>
+
+            {% if plan.overall_budget_summary %}
+            <div class="data-box" style="margin-top: 15mm; margin-bottom: 10mm; background-color: var(--color-bg); border-left: none; border-top: 3px solid var(--color-accent); text-align: center; padding: 15mm;">
+                <h2 class="subsection-title" style="margin-top:0; color: var(--color-accent);">Budget Snapshot</h2>
+                <p style="font-size: 14pt; color: var(--color-text); font-family: var(--font-display); font-style: italic; margin-bottom: 0;">{{ plan.overall_budget_summary }}</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+
+    <!-- SECTION 3: ACCOMMODATION & FOOD -->
+    <div class="section">
+        <div class="brand-header">
+            <div class="logo">TripGenei AI</div>
+            <div class="subtitle-brand">Curated Stays & Dining</div>
+        </div>
+        
+        <div class="content-area">
+            <h1 class="section-title">Reside & Dine</h1>
+
+            <h2 class="subsection-title" style="margin-top:0;">Accommodations</h2>
+            {% if plan.accommodations %}
+                <div class="data-grid">
+                {% for acc in plan.accommodations %}
+                    <div class="data-box avoid-break">
+                        <h4>{{ acc.name }}</h4>
+                        <h3 class="minor-title">{{ acc.price_per_night | default('Price varies') }}</h3>
+                        <p style="font-size: 9pt; margin-top: 2mm;">{{ acc.description }}</p>
+                    </div>
+                {% endfor %}
+                </div>
+            {% elif plan.stay_summary %}
+                <p>{{ plan.stay_summary }}</p>
+            {% else %}
+                <p>Accommodation details will be meticulously arranged based on your refined preferences.</p>
+            {% endif %}
+
+            <h2 class="subsection-title" style="margin-top: 5mm;">Culinary Journey</h2>
+            <div class="card-list">
+                {% if plan.food_recommendations %}
+                    {% for food in plan.food_recommendations %}
+                        <div class="data-box avoid-break" style="padding: 6mm 10mm;">
+                        {% if food is string %}
+                            <p style="font-weight: 700; color: var(--color-text); font-size: 12pt; margin-bottom: 0;">{{ food }}</p>
+                        {% else %}
+                            <p style="font-weight: 700; color: var(--color-text); font-size: 14pt; margin-bottom: 2mm;">{{ food.name }}</p>
+                            <p style="font-size: 10.5pt; margin-bottom: 0;">{{ food.description }}</p>
+                        {% endif %}
+                        </div>
+                    {% endfor %}
+                {% elif plan.food_summary %}
+                    <p style="font-size: 11.5pt;">{{ plan.food_summary }}</p>
+                {% else %}
+                    <p>A curated selection of the finest local cuisine awaits your discovery.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+
+    <!-- SECTION 4: ITINERARY -->
+    <div class="section">
+        <div class="brand-header">
+            <div class="logo">TripGenei AI</div>
+            <div class="subtitle-brand">The Itinerary</div>
+        </div>
+        
+        <div class="content-area">
+            <h1 class="section-title">The Journey</h1>
+            
+            <div class="timeline">
+            {% for day in plan.day_wise_itinerary %}
+                <div class="timeline-item avoid-break">
+                    {% if day is string %}
+                        <div class="time-label">Day {{ loop.index }}</div>
+                        {% set parts = day.split(': ', 1) %}
+                        {% if parts|length > 1 %}
+                            <div class="activity-title">Exploration</div>
+                            <p class="activity-desc">{{ parts[1] }}</p>
+                        {% else %}
+                            <div class="activity-title">Exploration</div>
+                            <p class="activity-desc">{{ day }}</p>
+                        {% endif %}
+                    {% else %}
+                        <div class="time-label">Day {{ loop.index }}</div>
+                        <div class="activity-title">{{ day.theme | default('Daily Exploration') }}</div>
+                        
+                        <div style="margin-top: 3mm;">
+                        {% for activity in day.activities %}
+                            <p class="activity-desc">
+                                <strong>{{ activity.time | default('Anytime') }}</strong> — 
+                                <span style="color: var(--color-text); font-weight: 700;">{{ activity.title }}:</span> 
+                                {{ activity.description }}
+                            </p>
+                        {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            </div>
+        </div>
+    </div>
+
+
+    <!-- SECTION 5: PREPARATION & CLOSING -->
+    <div class="section" style="padding-bottom: 50mm;">
+        <div class="brand-header">
+            <div class="logo">TripGenei AI</div>
+            <div class="subtitle-brand">Preparation & Tips</div>
+        </div>
+        
+        <div class="content-area">
+            <h1 class="section-title">Before You Go</h1>
+
+            <div class="data-grid" style="grid-template-columns: 1fr;">
+                {% if plan.travel_tips %}
+                <div class="data-box avoid-break">
+                    <h4>Local Etiquette & Tips</h4>
+                    <ul>
+                        {% for tip in plan.travel_tips %}
+                        <li>{{ tip }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                <div class="data-box avoid-break">
+                    <h4>Packing Checklist</h4>
+                    <div class="two-column">
+                        {% if plan.packing_checklist %}
+                            {% if plan.packing_checklist is mapping %}
+                                {% for category, items in plan.packing_checklist.items() %}
+                                    <div>
+                                        <h3 class="minor-title">{{ category }}</h3>
+                                        <ul>
+                                            {% for item in items %}
+                                                <li style="font-size: 9pt;">{{ item }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                {% endfor %}
+                            {% else %}
+                                <ul>
+                                    {% for item in plan.packing_checklist %}
+                                        <li style="font-size: 9pt;">{{ item }}</li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        {% elif plan.packing_summary %}
+                            <ul>
+                                {% for item in plan.packing_summary %}
+                                    <li style="font-size: 9pt;">{{ item }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: auto; text-align: center; border-top: 1px solid rgba(0,0,0,0.1); padding-top: 10mm; padding-bottom: 10mm;">
+                <p style="font-family: var(--font-display); font-size: 16pt; font-style: italic; color: var(--color-accent); text-align: center;">Bon Voyage.</p>
+                <p style="font-size: 8pt; text-transform: uppercase; letter-spacing: 2px;">TripGenei AI Intelligence</p>
+            </div>
+        </div>
+    </div>
+    </div>
+
+</body>
+</html>

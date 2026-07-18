@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Your TripGenei Plan | Santorini</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0px 20px 40px rgba(37, 99, 235, 0.08);
+            border-radius: 20px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0px 25px 50px rgba(37, 99, 235, 0.12);
+        }
+        .gradient-btn {
+            background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+        .gradient-btn:active {
+            transform: scale(0.95);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#ffdbcd",
+                        "surface": "#faf8ff",
+                        "secondary-fixed": "#d8e2ff",
+                        "on-secondary-fixed": "#001a42",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#c3c6d7",
+                        "tertiary-container": "#bc4800",
+                        "background": "#faf8ff",
+                        "surface-variant": "#e1e2ed",
+                        "on-tertiary-container": "#ffede6",
+                        "on-background": "#191b23",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "on-error-container": "#93000a",
+                        "outline": "#737686",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#2e3039",
+                        "secondary": "#0058be",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "surface-container-high": "#e7e7f3",
+                        "surface-tint": "#0053db",
+                        "on-tertiary-fixed": "#360f00",
+                        "primary-fixed": "#dbe1ff",
+                        "on-primary-container": "#eeefff",
+                        "secondary-container": "#2170e4",
+                        "primary-container": "#2563eb",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface-container-low": "#f3f3fe",
+                        "surface-bright": "#faf8ff",
+                        "inverse-on-surface": "#f0f0fb",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#00174b",
+                        "on-secondary-container": "#fefcff",
+                        "surface-container": "#ededf9",
+                        "on-surface": "#191b23",
+                        "primary": "#004ac6",
+                        "tertiary": "#943700",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "surface-container-highest": "#e1e2ed",
+                        "on-secondary-fixed-variant": "#004395",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "inverse-primary": "#b4c5ff",
+                        "on-surface-variant": "#434655",
+                        "surface-dim": "#d9d9e5",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "24px",
+                        "base": "4px",
+                        "lg": "48px",
+                        "xs": "8px",
+                        "margin-desktop": "64px",
+                        "margin-mobile": "20px",
+                        "xl": "80px",
+                        "gutter": "24px",
+                        "sm": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Poppins"],
+                        "label-md": ["Poppins"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Poppins"],
+                        "button": ["Poppins"],
+                        "headline-xl": ["Poppins"],
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg": ["Poppins"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "button": ["16px", {"lineHeight": "1", "fontWeight": "500"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface font-body-md text-on-surface">
+<!-- Top Navigation -->
+<header class="flex justify-between items-center px-8 py-3 z-50 rounded-full mt-4 mx-auto w-[95%] max-w-7xl sticky top-4 bg-white/70 backdrop-blur-xl border border-white/20 shadow-[0px_20px_40px_rgba(37,99,235,0.08)]">
+<div class="text-headline-md font-headline-md font-bold tracking-tight text-primary">TripGenei AI</div>
+<nav class="hidden md:flex gap-md items-center">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="#">Features</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="#">About</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-label-md text-label-md" href="#">Saved Trips</a>
+</nav>
+<button class="gradient-btn px-6 py-2 rounded-full text-white font-button text-button shadow-lg hover:scale-105 transition-transform">Start Planning</button>
+</header>
+<main class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-lg space-y-xl">
+<!-- Header Banner & Summary -->
+<section class="relative">
+<div class="h-[400px] w-full rounded-[40px] overflow-hidden shadow-2xl relative">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10"></div>
+<div class="bg-cover bg-center w-full h-full" data-alt="A breathtaking cinematic wide-angle shot of Santorini, Greece, during the golden hour. The iconic white-washed buildings with blue domes are stacked against the volcanic cliffs, overlooking the deep blue Aegean Sea. Soft, warm sunlight bathes the scene in a romantic glow, with subtle hints of orange and pink in the sky. The overall atmosphere is premium, serene, and luxurious, matching a high-end travel brand aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBcWOzbbbIZUej_oKDMF2TaXG9ImMqcX7TWjx_d9aXW7AMzJeFWRfov6rn6CE0UesonfEZPp2kN-QtI2Vxra9Vz-AfNGY6MK3D_0BsO_xI4Z2D_qcThr8KeEsDqfXuDA8GN9YpZil4CheiBbCgfcstEF67Zg8YlfpeVQL3oIm02lysIb0rFDdB5unuVxGEO0acBGDrXFEE34vfVWFlNyhLlNiBdQsqzfr3w658CqA2IuzHXDy--qhhBZW-z3uJVAxk8aGoNDyMJYe0')"></div>
+<div class="absolute bottom-8 left-8 z-20">
+<h1 class="text-white font-headline-xl text-headline-xl mb-base">Santorini, Greece</h1>
+<p class="text-white/90 font-body-lg text-body-lg flex items-center gap-xs">
+<span class="material-symbols-outlined">calendar_today</span>
+                        Sept 12 - Sept 18, 2024
+                    </p>
+</div>
+</div>
+<!-- Summary Card -->
+<div class="mt-[-60px] relative z-30 mx-8">
+<div class="glass-card p-md flex flex-col md:flex-row justify-between items-center gap-md">
+<div class="flex items-center gap-md">
+<div class="flex flex-col">
+<span class="text-on-surface-variant text-label-md font-label-md">Travelers</span>
+<span class="text-primary font-headline-md text-headline-md">2 Adults</span>
+</div>
+<div class="h-10 w-[1px] bg-outline-variant/30 hidden md:block"></div>
+<div class="flex flex-col">
+<span class="text-on-surface-variant text-label-md font-label-md">Budget Level</span>
+<span class="text-primary font-headline-md text-headline-md">Luxury</span>
+</div>
+<div class="h-10 w-[1px] bg-outline-variant/30 hidden md:block"></div>
+<div class="flex flex-col">
+<span class="text-on-surface-variant text-label-md font-label-md">Total Estimate</span>
+<span class="text-primary font-headline-md text-headline-md">$4,850</span>
+</div>
+</div>
+<div class="flex gap-sm">
+<button class="px-6 py-3 rounded-xl border border-primary text-primary hover:bg-primary/5 transition-colors font-button text-button flex items-center gap-xs">
+<span class="material-symbols-outlined">download</span> Download PDF
+                        </button>
+<button class="gradient-btn px-6 py-3 rounded-xl text-white font-button text-button shadow-md flex items-center gap-xs">
+<span class="material-symbols-outlined" data-weight="fill">bookmark</span> Save Trip
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- AI Insights & Recommendation -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-md">
+<div class="lg:col-span-2 glass-card p-lg bg-primary-container/10 border-primary/20">
+<div class="flex items-center gap-sm mb-md">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg">Why this trip works for you</h2>
+</div>
+<p class="text-body-lg text-on-surface-variant mb-md leading-relaxed">
+                    Based on your preference for <span class="font-semibold text-primary">quiet luxury</span> and <span class="font-semibold text-primary">scenic photography</span>, we've curated a balanced itinerary that avoids mid-day crowds. We selected Oia for its sunset views but prioritized a boutique hotel in Imerovigli to ensure privacy and tranquility during your stay.
+                </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-sm">
+<div class="flex items-center gap-sm bg-white/50 p-sm rounded-xl">
+<span class="material-symbols-outlined text-primary">timer</span>
+<span class="text-label-md">Optimized for 0-stress travel</span>
+</div>
+<div class="flex items-center gap-sm bg-white/50 p-sm rounded-xl">
+<span class="material-symbols-outlined text-primary">eco</span>
+<span class="text-label-md">Eco-friendly transport choices</span>
+</div>
+</div>
+</div>
+<!-- Weather Card -->
+<div class="glass-card p-lg flex flex-col justify-between">
+<div>
+<h3 class="font-headline-md text-headline-md mb-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-tertiary">wb_sunny</span> Weather Info
+                    </h3>
+<div class="text-center py-md">
+<div class="text-[48px] font-bold text-on-surface">24°C</div>
+<p class="text-on-surface-variant">Mostly Sunny • Sept 12-18</p>
+</div>
+</div>
+<div class="bg-tertiary-container/10 p-sm rounded-xl border border-tertiary-container/20">
+<p class="text-body-sm text-tertiary font-medium">AI Advice:</p>
+<p class="text-body-sm text-on-surface-variant">Light breezes are expected. Pack a light jacket for evening dinners by the caldera.</p>
+</div>
+</div>
+</section>
+<!-- Main Content Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-md">
+<!-- Recommended Stay -->
+<div class="md:col-span-8 glass-card overflow-hidden flex flex-col">
+<div class="h-64 w-full relative">
+<img class="w-full h-full object-cover" data-alt="A luxurious infinity pool overlooking the caldera in Santorini. The pool's crystal clear water merges with the horizon of the Aegean Sea. Minimalist white lounge chairs sit on a sleek terrace. The architecture is modern Cycladic style with soft rounded edges and smooth white plaster. The lighting is early morning, crisp and clean." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMEAwBiPhMt8zD4P_wj2IG2JfWI6RLVTl3MCEUFx0C9AS1CgVS-Tv0K7nRv8F7BjwfczRlY-1rw5XlWqmYJtvk_CVVRc4xOSEl9Uc_y3JV2gQBVOcyLsVL1J5bz31e5Nck3I8IEZ_uM3MRiW6khO-ek9RE-ml2Ef0AXPQBjkkYoLkHYBIkt7qVlUKnuvpU2Gko1t9-bigoxf-GKSS3zCBjlTbPeiJ2mpq_v2oTOyYZKD0KmtotY4A1DSiC9GJRfZMXrdR3t6AU3Pg"/>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-primary font-bold shadow-sm">
+                        Top Choice
+                    </div>
+</div>
+<div class="p-lg">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<h3 class="font-headline-lg text-headline-lg">Grace Hotel, Auberge Resorts</h3>
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="ml-1 text-on-surface-variant font-label-md">(4.9/5)</span>
+</div>
+</div>
+<div class="text-right">
+<div class="text-headline-md font-headline-md text-primary">$850</div>
+<div class="text-body-sm text-on-surface-variant">per night</div>
+</div>
+</div>
+<p class="text-on-surface-variant mb-md">An ultra-exclusive boutique hotel carved into the cliffside, offering the best panoramic sunset views on the island.</p>
+<button class="w-full py-3 border border-outline-variant rounded-xl hover:bg-surface-container-low transition-colors font-button">View Details &amp; Book</button>
+</div>
+</div>
+<!-- Budget Breakdown -->
+<div class="md:col-span-4 glass-card p-lg flex flex-col">
+<h3 class="font-headline-md text-headline-md mb-md">Budget Breakdown</h3>
+<div class="space-y-md flex-grow">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined">hotel</span>
+</div>
+<span class="font-medium">Hotels</span>
+</div>
+<span class="font-bold">$2,550</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-600">
+<span class="material-symbols-outlined">restaurant</span>
+</div>
+<span class="font-medium">Food</span>
+</div>
+<span class="font-bold">$1,200</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600">
+<span class="material-symbols-outlined">directions_car</span>
+</div>
+<span class="font-medium">Transport</span>
+</div>
+<span class="font-bold">$450</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-600">
+<span class="material-symbols-outlined">local_activity</span>
+</div>
+<span class="font-medium">Activities</span>
+</div>
+<span class="font-bold">$650</span>
+</div>
+</div>
+<div class="mt-lg pt-md border-t border-outline-variant/30">
+<div class="flex justify-between items-center mb-md">
+<span class="font-headline-md text-headline-md">Total</span>
+<span class="font-headline-md text-headline-md text-primary">$4,850</span>
+</div>
+<button class="w-full py-3 bg-on-surface text-surface rounded-xl hover:opacity-90 transition-opacity font-button">Edit Budget Items</button>
+</div>
+</div>
+</div>
+<!-- Attractions & Food Grid -->
+<section class="space-y-lg">
+<div class="flex justify-between items-end">
+<h2 class="font-headline-lg text-headline-lg">Top Experiences</h2>
+<a class="text-primary font-label-md flex items-center gap-xs" href="#">View all <span class="material-symbols-outlined">chevron_right</span></a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
+<!-- Attraction 1 -->
+<div class="glass-card overflow-hidden">
+<div class="h-40 w-full">
+<img class="w-full h-full object-cover" data-alt="The famous Blue Domed churches in Oia, Santorini, against a brilliant midday sky. The composition focuses on the architectural details, the contrast between the white walls and the deep blue domes, and the shimmering Aegean Sea in the background. The lighting is bright and airy, symbolizing a classic Mediterranean summer day." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDs_s8l-iKfrJJ0XvFZRuRdi-Q9JhKYeZt-DBa-7Fs5WicfO1tUapNkxP7NlAg7dlt8OvkGlAdasG1xf7gfKgHjbpmTUO4Ol6DLDEURpiN_UsiY0-rvM5kBNEEdZc5qWeMLkqLgwYoPT0YgtQZzUz8Z4Ne8jAg6rAUls70SebW1QjMDBIWdKDTRAbeDeYvVeqmfSkjepRUqSQUFC-NmcW2PJuNVuw9j3-6iNr6_WLGOCxzCf8Fq-CQD-3h0CJDwXS1t2Z0uFlyC0Bk"/>
+</div>
+<div class="p-md">
+<h4 class="font-bold mb-xs">Oia Sunset Stroll</h4>
+<p class="text-body-sm text-on-surface-variant line-clamp-2">The quintessential Santorini experience with breathtaking caldera views.</p>
+</div>
+</div>
+<!-- Attraction 2 -->
+<div class="glass-card overflow-hidden">
+<div class="h-40 w-full">
+<img class="w-full h-full object-cover" data-alt="A luxury catamaran sailing on the deep blue Aegean Sea during a clear day. The white boat creates a sharp contrast against the water. The volcanic cliffs of Santorini are visible in the distance. The mood is adventurous yet opulent, representing a high-end leisure activity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZL5JaaDo0SH7IZcpSA6Vv-a6uAuPy6po3tmjLxXpsPODJZrft91nyzi6j8QZmjmHdE_omAddx-BBZVUmraRW_YUIOti0cGNHDxuJfHig2AQ-EQ3Aw06r-s4f6GVufmKTC3rP_ikNJyDB-EGp-K9lhSKoYQaao2jkXEmBzzf3KeznPhVs1RBJxcyRqdMZA3gDmKdO-AQ7-awSkVDS_ixMUN1yCVT6sHP-gH-L7V_noHzzgeE6_8WEjcJXs2LvkOzywiUPeef1lmMI"/>
+</div>
+<div class="p-md">
+<h4 class="font-bold mb-xs">Private Catamaran</h4>
+<p class="text-body-sm text-on-surface-variant line-clamp-2">5-hour sunset cruise with dinner and drinks on board.</p>
+</div>
+</div>
+<!-- Food 1 -->
+<div class="glass-card overflow-hidden border-tertiary-container/10">
+<div class="h-40 w-full">
+<img class="w-full h-full object-cover" data-alt="A beautifully plated dish of fresh Mediterranean seafood at an upscale restaurant in Santorini. The plate features grilled octopus, vibrant cherry tomatoes, and fresh herbs, served on a rustic yet elegant ceramic dish. The background is a blurred view of the ocean, suggesting an al fresco dining experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAUB8kLFn-wkpCVlnR7DqgLre4AQMIkwBwrecL9dV0Abm4pFDKJEtONwIOHakYh9E1gkZJwU6qUXwPUKt2t77HuHMM2faai8bgIi8m9hgLiuW8poMPfW2RCZNCCT0McGJUK3nCuYUln-6kntZw0CrQ4y-V4uQNndK1HMCXZjAUZLhU_JGloR9TDWR27N_2ZDUHpuAyp5YKu1S9Mq_gjw34Qb7Fx42kbk14G3CpCXUD6hH90OwxRewXe8GsxXeJN5Abqo_mTKhP3fc"/>
+</div>
+<div class="p-md">
+<div class="flex items-center gap-xs text-tertiary mb-xs">
+<span class="material-symbols-outlined text-xs">restaurant</span>
+<span class="text-label-md font-semibold">Selene Restaurant</span>
+</div>
+<p class="text-body-sm text-on-surface-variant line-clamp-2">Fine dining set in a historic 18th-century mansion.</p>
+</div>
+</div>
+<!-- Food 2 -->
+<div class="glass-card overflow-hidden border-tertiary-container/10">
+<div class="h-40 w-full">
+<img class="w-full h-full object-cover" data-alt="A traditional Greek taverna interior with a modern twist. The space is filled with warm wooden furniture, woven baskets, and strings of garlic and herbs. Sunlight filters through a vine-covered pergola. The atmosphere is cozy, authentic, and inviting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCljzTb8HurWg0Ie_Q470-FTP8zBf5jCsqsKDBrB7XRARHlQbIvXO2zqCnjoSW0TDBS3xmvKqeI8vhGQJl8BerDDGXeJnQoVM1x2uAUsDGMbRlrhGes9Wo891lyfYFdz40OmhRmnPFBCNKXAaHguVAWCmzvZp42MqbS2KJ-TT9LfEKPCBXbXHazctf-WN7PHnFl0NXcvogJ68rEEo82600EsaCkYCvEABFt-GrrqGuciT40ZUZK1yaUuTzaE6tOpoCvRvqeh4vucQw"/>
+</div>
+<div class="p-md">
+<div class="flex items-center gap-xs text-tertiary mb-xs">
+<span class="material-symbols-outlined text-xs">restaurant</span>
+<span class="text-label-md font-semibold">Ammoudi Fish Tavern</span>
+</div>
+<p class="text-body-sm text-on-surface-variant line-clamp-2">Fresh catch of the day right at the water's edge.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Itinerary Summary & Packing -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-md">
+<!-- Day-wise Itinerary -->
+<div class="lg:col-span-8 glass-card p-lg">
+<h2 class="font-headline-lg text-headline-lg mb-lg">Your 7-Day Itinerary</h2>
+<div class="space-y-lg relative">
+<!-- Vertical Line -->
+<div class="absolute left-4 top-4 bottom-4 w-[2px] bg-primary/20"></div>
+<div class="relative pl-12">
+<div class="absolute left-[11px] top-1 w-3 h-3 rounded-full bg-primary border-4 border-white shadow-sm"></div>
+<h4 class="font-bold text-lg mb-base">Day 1: Arrival &amp; Rejuvenation</h4>
+<p class="text-on-surface-variant mb-sm">Transfer to Grace Hotel, welcome dinner at the terrace, and caldera-view sunset.</p>
+<div class="flex gap-sm">
+<span class="px-3 py-1 rounded-full bg-primary-container/10 text-primary text-xs font-bold">Transfer Included</span>
+</div>
+</div>
+<div class="relative pl-12 opacity-80">
+<div class="absolute left-[11px] top-1 w-3 h-3 rounded-full bg-primary/40 border-4 border-white"></div>
+<h4 class="font-bold text-lg mb-base">Day 2: Oia Exploration</h4>
+<p class="text-on-surface-variant mb-sm">Early morning photo walk, lunch at Ammoudi Bay, and evening at leisure.</p>
+</div>
+<div class="relative pl-12 opacity-80">
+<div class="absolute left-[11px] top-1 w-3 h-3 rounded-full bg-primary/40 border-4 border-white"></div>
+<h4 class="font-bold text-lg mb-base">Day 3: Volcanic Adventures</h4>
+<p class="text-on-surface-variant mb-sm">Private boat tour to the hot springs and Nea Kameni volcano hike.</p>
+</div>
+<button class="ml-12 text-primary font-bold hover:underline flex items-center gap-xs">
+                        Expand full 7-day plan <span class="material-symbols-outlined">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Interactive Packing Checklist -->
+<div class="lg:col-span-4 glass-card p-lg">
+<h3 class="font-headline-md text-headline-md mb-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary">checklist</span> Packing List
+                </h3>
+<div class="space-y-sm">
+<label class="flex items-center gap-sm p-sm hover:bg-surface-container-low rounded-xl cursor-pointer transition-colors group">
+<input class="w-5 h-5 rounded border-outline focus:ring-primary text-primary transition-all" type="checkbox"/>
+<span class="text-body-md group-hover:text-primary transition-colors">Lightweight linen clothing</span>
+</label>
+<label class="flex items-center gap-sm p-sm hover:bg-surface-container-low rounded-xl cursor-pointer transition-colors group">
+<input class="w-5 h-5 rounded border-outline focus:ring-primary text-primary transition-all" type="checkbox"/>
+<span class="text-body-md group-hover:text-primary transition-colors">Walking shoes (for cobbles)</span>
+</label>
+<label class="flex items-center gap-sm p-sm hover:bg-surface-container-low rounded-xl cursor-pointer transition-colors group">
+<input checked="" class="w-5 h-5 rounded border-outline focus:ring-primary text-primary transition-all" type="checkbox"/>
+<span class="text-body-md group-hover:text-primary transition-colors line-through opacity-50">Valid passport &amp; Insurance</span>
+</label>
+<label class="flex items-center gap-sm p-sm hover:bg-surface-container-low rounded-xl cursor-pointer transition-colors group">
+<input class="w-5 h-5 rounded border-outline focus:ring-primary text-primary transition-all" type="checkbox"/>
+<span class="text-body-md group-hover:text-primary transition-colors">Universal Travel Adapter</span>
+</label>
+<label class="flex items-center gap-sm p-sm hover:bg-surface-container-low rounded-xl cursor-pointer transition-colors group">
+<input class="w-5 h-5 rounded border-outline focus:ring-primary text-primary transition-all" type="checkbox"/>
+<span class="text-body-md group-hover:text-primary transition-colors">Swimwear &amp; Sunscreen</span>
+</label>
+</div>
+<div class="mt-lg">
+<button class="w-full py-2 bg-secondary/10 text-secondary rounded-lg font-button text-label-md flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-sm">add</span> Add Custom Item
+                    </button>
+</div>
+</div>
+</section>
+<!-- Final CTAs -->
+<section class="flex flex-col md:flex-row justify-center items-center gap-md py-lg border-t border-outline-variant/30">
+<button class="gradient-btn px-10 py-4 rounded-2xl text-white font-headline-md text-headline-md shadow-xl hover:scale-105 transition-transform flex items-center gap-md">
+<span class="material-symbols-outlined">rocket_launch</span> Finalize &amp; Book All
+            </button>
+<button class="px-8 py-4 bg-white border border-outline rounded-2xl text-on-surface-variant font-headline-md text-headline-md hover:bg-surface-container-low transition-colors">
+                Start a New Trip
+            </button>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-xl border-t border-outline-variant/30 bg-surface">
+<div class="max-w-7xl mx-auto px-margin-desktop py-lg flex flex-col md:flex-row justify-between items-center gap-md">
+<div class="text-headline-sm font-headline-sm font-bold text-on-surface">TripGenei AI</div>
+<div class="flex flex-wrap justify-center gap-md">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="#">Contact Support</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="#">Press Kit</a>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant opacity-80">© 2024 TripGenei AI. All rights reserved.</p>
+</div>
+</footer>
+<!-- Micro-interaction script -->
+<script>
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-8px)';
+                card.style.transition = 'transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0px)';
+            });
+        });
+
+        // Simple checkbox toggle logic for UI feedback
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const textSpan = this.nextElementSibling;
+                if (this.checked) {
+                    textSpan.classList.add('line-through', 'opacity-50');
+                } else {
+                    textSpan.classList.remove('line-through', 'opacity-50');
+                }
+            });
+        });
+    </script>
+</body></html>

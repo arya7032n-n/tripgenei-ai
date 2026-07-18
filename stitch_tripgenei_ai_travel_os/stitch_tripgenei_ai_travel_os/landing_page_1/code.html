@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TripGenei AI | Plan Smart. Travel Better.</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #004ac6 0%, #4338d9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(0.98); }
+        }
+        .animate-pulse-soft {
+            animation: pulse-soft 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        body {
+            background-color: #faf8ff;
+            color: #191b23;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#c3c0ff",
+                        "on-secondary-container": "#fefcff",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#2170e4",
+                        "on-primary-container": "#eeefff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#d9d9e5",
+                        "inverse-primary": "#b4c5ff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#faf8ff",
+                        "on-background": "#191b23",
+                        "on-secondary-fixed": "#001a42",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "surface-variant": "#e1e2ed",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#3323cc",
+                        "tertiary": "#4338d9",
+                        "on-surface-variant": "#434655",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-container-high": "#e7e7f3",
+                        "on-surface": "#191b23",
+                        "secondary-fixed": "#d8e2ff",
+                        "inverse-surface": "#2e3039",
+                        "primary-container": "#2563eb",
+                        "surface-container": "#ededf9",
+                        "tertiary-fixed": "#e2dfff",
+                        "inverse-on-surface": "#f0f0fb",
+                        "on-secondary-fixed-variant": "#004395",
+                        "surface-bright": "#faf8ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#0053db",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#c3c6d7",
+                        "surface-container-highest": "#e1e2ed",
+                        "secondary": "#0058be",
+                        "on-tertiary-fixed": "#0f0069",
+                        "primary": "#004ac6",
+                        "on-primary-fixed": "#00174b",
+                        "tertiary-container": "#5d55f3",
+                        "background": "#faf8ff",
+                        "on-tertiary-container": "#f2eeff",
+                        "outline": "#737686",
+                        "surface-container-low": "#f3f3fe"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "lg": "40px",
+                        "xs": "8px",
+                        "sm": "16px",
+                        "md": "24px",
+                        "xl": "64px",
+                        "container-max": "1280px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "label-caps": ["Inter"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Inter"],
+                        "display-lg-mobile": ["Plus Jakarta Sans"],
+                        "number-xl": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "number-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="overflow-x-hidden">
+<!-- Top Navigation -->
+<header class="fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-container-max z-50 bg-surface/70 backdrop-blur-3xl rounded-full border border-white/20 shadow-[0_10px_30px_-10px_rgba(15,23,42,0.1)] flex justify-between items-center px-sm py-xs">
+<div class="flex items-center gap-xs ml-4">
+<img alt="TripGenei AI Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6c8tTZwAzJl5AqAoMd1zyESe50KHSoJ2GHEy0oVRetnw9R_z6YlG_Ax7qAbQZJquDWF1wwzBHPR7Zo5yk-K4chaIxGT958J55vVRfqDD-O7xGa558Ok-TZWr6L1NIjbfTsugZe9cR_IpUjEiivR1GLcX1ARbRBA0eM6Wbwu5cya6eRL1mInu11EeF_3UOMu_0xSfgDTNmdNqBCyAkYsEZhCD9XTtqUXUQwv3OAGPTgsFtI9W0yryHLN7IqfJWFd9sBxe24jLOOK4"/>
+</div>
+<nav class="hidden md:flex items-center gap-md">
+<a class="font-body-md text-body-md text-primary font-semibold border-b-2 border-primary pb-1" href="#">Discover</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Itinerary</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Bookings</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">History</a>
+</nav>
+<div class="flex items-center gap-sm mr-2">
+<button class="p-2 text-on-surface-variant hover:bg-white/10 rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined">spark</span>
+</button>
+<button class="bg-primary text-on-primary px-sm py-2 rounded-full font-label-caps text-label-caps tracking-wider transition-all hover:shadow-lg active:scale-95">
+                START PLANNING
+            </button>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative min-height-[90vh] pt-xl pb-xl px-gutter overflow-hidden">
+<!-- Background AI Animation -->
+<div class="absolute inset-0 -z-10 opacity-40">
+<!-- STITCH_SHADER_START:ANIMATION_2 class="absolute inset-0 w-full h-full" -->
+<div class="absolute inset-0 w-full h-full" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_2" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_2');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+varying vec2 v_texCoord;
+uniform float u_time;
+uniform vec2 u_resolution;
+uniform vec2 u_mouse;
+
+// Noise function for organic movement
+float noise(vec2 p) {
+    return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+void main() {
+    vec2 uv = v_texCoord;
+    vec2 p = (gl_FragCoord.xy * 2.0 - u_resolution.xy) / min(u_resolution.x, u_resolution.y);
+    
+    // Create flowing, organic gradient movement
+    float t = u_time * 0.2;
+    vec3 color1 = vec3(0.145, 0.388, 0.921); // #2563EB
+    vec3 color2 = vec3(0.31, 0.275, 0.898);  // #4F46E5
+    vec3 color3 = vec3(0.486, 0.227, 0.929); // #7C3AED
+    
+    float n1 = noise(uv * 3.0 + t);
+    float n2 = noise(uv * 5.0 - t * 1.5);
+    
+    vec3 color = mix(color1, color2, 0.5 + 0.5 * sin(p.x + p.y + t));
+    color = mix(color, color3, 0.5 + 0.5 * cos(p.x - p.y + t * 0.5));
+    
+    // Add subtle 'intelligence' pulse
+    float pulse = 0.05 * sin(u_time * 2.0);
+    color += pulse;
+    
+    // Vignette for focus
+    float dist = length(uv - 0.5);
+    color *= smoothstep(1.2, 0.2, dist);
+
+    gl_FragColor = vec4(color, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_2 -->
+</div>
+<div class="max-w-container-max mx-auto grid lg:grid-cols-2 gap-xl items-center pt-xl">
+<div class="space-y-md">
+<div class="inline-flex items-center gap-xs px-3 py-1 rounded-full bg-primary/10 border border-primary/20">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-caps text-label-caps text-primary">v2.0 CONCIERGE ACTIVE</span>
+</div>
+<h1 class="font-display-lg text-display-lg md:text-display-lg text-on-surface tracking-tighter max-w-xl">
+                        Plan <span class="text-gradient">Smart.</span><br/>Travel Better.
+                    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">
+                        The world's first travel operating system powered by specialized AI agents. Effortless planning, real-time local insights, and 1-click optimization for your next journey.
+                    </p>
+<!-- AI Prompt Input Box -->
+<div class="relative max-w-md group">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary to-tertiary rounded-2xl blur opacity-25 group-hover:opacity-40 transition duration-1000 group-hover:duration-200"></div>
+<div class="relative flex items-center bg-white rounded-xl shadow-xl p-xs border border-outline-variant/30">
+<span class="material-symbols-outlined ml-2 text-outline">search</span>
+<input class="flex-1 border-none focus:ring-0 font-body-md text-body-md px-sm py-2" id="ai-input" placeholder="Where to next?" type="text"/>
+<button class="bg-primary-container text-on-primary-container px-md py-2 rounded-lg font-label-caps text-label-caps hover:bg-primary transition-all active:scale-95">
+                                GENERATE
+                            </button>
+</div>
+</div>
+</div>
+<!-- Futuristic Visuals -->
+<div class="relative flex justify-center items-center">
+<div class="absolute w-[120%] aspect-square bg-gradient-to-tr from-primary/5 to-tertiary/10 rounded-full blur-3xl -z-10"></div>
+<div class="relative w-full aspect-square glass-card rounded-[48px] overflow-hidden shadow-2xl flex items-center justify-center p-md group">
+<!-- Abstract Globe Visual Concept -->
+<div class="w-full h-full relative flex items-center justify-center">
+<div class="absolute w-64 h-64 border-2 border-primary/20 rounded-full animate-spin [animation-duration:20s]"></div>
+<div class="absolute w-48 h-48 border border-tertiary/30 rounded-full animate-spin [animation-duration:15s] [animation-direction:reverse]"></div>
+<div class="absolute w-80 h-80 border-dashed border border-outline-variant/40 rounded-full animate-pulse-soft"></div>
+<!-- Centered Image representing the AI Engine -->
+<img class="w-72 h-72 object-contain drop-shadow-2xl group-hover:scale-105 transition-transform duration-500" data-alt="A futuristic 3D render of a crystalline globe with a glowing paper plane orbiting it. The aesthetic is clean Apple-style minimalism with soft blue and purple lighting, glass textures, and a bright white environment. The image communicates technological sophistication and premium travel service." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnEHbyhewebK_uOnqFTCB8AzvlFQaW7Yy-E0pu8vAScFIXpYU4GS_E5wRnhFyKf6LpmD9U5DB5zaFIWrIlJRU4SUyY3q9EoN578ywPgejSCLu0Uu2coBkPWxlnqNW3kfG9Vwa07e7HBHqdJhFLKj2bOB-CV2HtOWUCyzjpp5kNsZIVWIn9HsfIe5XOMf6Jjzu0wVfjcRwWa9zbm44U-jdv0PRgE-Z3oWiszMWYr0l_fYU-FrsIOAq3C6NN9syVIeld8VtQ_euKbW0"/>
+</div>
+<!-- Floating Data Badges -->
+<div class="absolute top-8 left-8 glass-card px-sm py-xs rounded-xl shadow-lg border border-white/30 animate-bounce [animation-duration:4s]">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-sm">flight</span>
+<span class="font-label-caps text-label-caps">Flight Optimized</span>
+</div>
+</div>
+<div class="absolute bottom-12 right-8 glass-card px-sm py-xs rounded-xl shadow-lg border border-white/30 animate-bounce [animation-duration:3s]">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-tertiary text-sm">verified_user</span>
+<span class="font-label-caps text-label-caps">Insured by TripGenei</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Feature Bento Grid -->
+<section class="py-xl px-gutter max-w-container-max mx-auto">
+<div class="text-center mb-xl">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface">The Intelligence Layer</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-sm">Built for the modern traveler who demands precision and peace of mind.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Card 1 -->
+<div class="md:col-span-2 group relative overflow-hidden glass-card rounded-[32px] p-xl hover:shadow-2xl transition-all duration-500">
+<div class="flex flex-col h-full justify-between gap-md relative z-10">
+<div class="space-y-sm">
+<span class="material-symbols-outlined text-primary text-4xl">group_work</span>
+<h3 class="font-headline-md text-headline-md">AI Agent Collaboration</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">Your trip isn't managed by one bot, but a network of specialists. While our <b>Planner Agent</b> finds the best route, our <b>Budget Agent</b> negotiates dynamic rates in real-time.</p>
+</div>
+<div class="flex gap-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-sm">rocket_launch</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-sm">payments</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-sm">map</span>
+</div>
+</div>
+</div>
+<div class="absolute top-0 right-0 w-1/2 h-full opacity-20 group-hover:opacity-40 transition-opacity bg-cover bg-center -z-0" data-alt="A sleek minimalist UI interface overlaying a breathtaking mountain vista. The UI elements are glassmorphic cards showing flight paths and hotel price trends. The overall vibe is high-end travel technology meets nature." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA0iaiDS56txCVxJMJLMO_OpjkNagOMCrBGTUjhmEtgHaZR6qSVbDMnLNuFoKNopazVg7YAFtN8RDaAvLfKT65h4kuH-D4uRWCqNYoH6mH6HLFDuqfkxdsyvp2zcbkyloURgiKJTGFa7ZBCyx9aR97aVLlC65iCtMXT7oZBGepfPPhASCRuB2RwyGIqqI3aiJew2pYqg-TZiZUD5iI6BfypJxm-yZJZu9eYshdUGriYM8AuWt4sLwoiViNWLQzd61xrgf0obdFjTBw')"></div>
+</div>
+<!-- Card 2 -->
+<div class="group relative glass-card rounded-[32px] p-xl flex flex-col justify-between hover:shadow-2xl transition-all duration-500 border-t-primary/20">
+<div class="space-y-sm">
+<span class="material-symbols-outlined text-tertiary text-4xl">bolt</span>
+<h3 class="font-headline-md text-headline-md">1-Click Optimization</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Instantly reroute and rebook during delays. Our engine runs 1,000 simulations per second to keep you moving.</p>
+</div>
+<div class="mt-md h-4 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-tertiary w-3/4 animate-pulse"></div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group relative glass-card rounded-[32px] p-xl flex flex-col gap-md hover:shadow-2xl transition-all duration-500">
+<div class="h-48 rounded-2xl overflow-hidden mb-xs relative">
+<div class="w-full h-full bg-cover bg-center" data-alt="A top-down view of a bustling, vibrant Tokyo street market with glowing neon signs at twilight. The image has a crisp, detailed aesthetic with high contrast and deep blues and warm oranges, evoking a sense of discovery and local culture." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBTNwBgeVXr0zJA9AowbiuvXrjVnrgZQYoZmGjrI-eYzoYg5hCtHhsKbSD9m0x5FVWaTric_o5AQfqEwyydE0jJZ5YdX0ywhpX_fCCaPBT687tBJWTTBYuP0W6GV-Sh46OaHV4RUhEEWBCwbJM1tSSCrigW4MEaVmAPIuaaFK8V8OfIjAYH3TpjaWEq5pu8j23aWBHpUDMbLBbff0b8nr8vzs4bOL2yOKqFMUO0JdpFuEPsPmtA-veGUrcjh1WFOHPSyVnAlnv8EPM')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-sm">
+<span class="text-white font-label-caps text-label-caps">Real-time Data Stream</span>
+</div>
+</div>
+<div class="space-y-sm">
+<h3 class="font-headline-md text-headline-md">Local Intelligence</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Go beyond tourist traps. Our AI parses local social signals to find hidden gems and current events happening right now.</p>
+</div>
+</div>
+<!-- Card 4 (Large) -->
+<div class="md:col-span-2 group relative glass-card rounded-[32px] p-xl overflow-hidden hover:shadow-2xl transition-all duration-500">
+<div class="grid md:grid-cols-2 gap-md h-full items-center">
+<div class="space-y-md">
+<h3 class="font-headline-md text-headline-md">Predictive Budgeting</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Stop guessing. We predict price fluctuations for hotels and flights 6 months out with 94% accuracy.</p>
+<button class="flex items-center gap-xs font-label-caps text-label-caps text-primary group-hover:gap-sm transition-all">
+                                VIEW ANALYTICS <span class="material-symbols-outlined text-base">arrow_forward</span>
+</button>
+</div>
+<div class="relative h-full min-h-[200px]">
+<div class="absolute inset-0 flex items-center justify-center">
+<!-- Minimalist Line Graph Visualization -->
+<svg class="w-full h-32" viewbox="0 0 400 100">
+<path d="M0 80 Q 50 20, 100 60 T 200 40 T 300 70 T 400 10" fill="none" stroke="#004ac6" stroke-width="4"></path>
+<path d="M0 80 Q 50 20, 100 60 T 200 40 T 300 70 T 400 10 L 400 100 L 0 100 Z" fill="rgba(0, 74, 198, 0.05)"></path>
+</svg>
+<div class="absolute right-10 top-5 bg-white shadow-xl p-xs rounded-lg border border-outline-variant scale-75 md:scale-100">
+<p class="font-label-caps text-[10px] text-outline">PRICE PREDICTION</p>
+<p class="font-number-xl text-primary">$420 <span class="text-xs text-error font-body-md">(-12%)</span></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Agent Showcase Section -->
+<section class="py-xl bg-surface-container-low/50 backdrop-blur-md">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="flex flex-col md:flex-row justify-between items-end mb-xl gap-md">
+<div class="max-w-xl">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface">Meet Your Specialized <span class="text-gradient">Agents</span></h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-sm">A multi-agent architecture designed to handle every facet of your travel operating system.</p>
+</div>
+<button class="bg-surface-container-highest text-on-surface-variant px-md py-sm rounded-full font-label-caps text-label-caps border border-outline-variant/30 hover:bg-white transition-all">
+                        EXPLORE AGENT STORE
+                    </button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
+<!-- Agent Card 1: Planner -->
+<div class="glass-card p-md rounded-2xl border-white/40 hover:-translate-y-2 transition-transform duration-300">
+<div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-primary">rocket_launch</span>
+</div>
+<h4 class="font-headline-md text-headline-md mb-xs">The Planner</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">Masters logic-based routing and logistical efficiency.</p>
+<div class="flex items-center gap-xs">
+<div class="h-1.5 flex-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[98%]"></div>
+</div>
+<span class="font-label-caps text-[10px] text-primary">LVL 98</span>
+</div>
+</div>
+<!-- Agent Card 2: Budget -->
+<div class="glass-card p-md rounded-2xl border-white/40 hover:-translate-y-2 transition-transform duration-300">
+<div class="w-12 h-12 bg-secondary/10 rounded-xl flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-secondary">payments</span>
+</div>
+<h4 class="font-headline-md text-headline-md mb-xs">The Auditor</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">Analyzes historical data to find the lowest possible rates.</p>
+<div class="flex items-center gap-xs">
+<div class="h-1.5 flex-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[85%]"></div>
+</div>
+<span class="font-label-caps text-[10px] text-secondary">LVL 85</span>
+</div>
+</div>
+<!-- Agent Card 3: Map -->
+<div class="glass-card p-md rounded-2xl border-white/40 hover:-translate-y-2 transition-transform duration-300">
+<div class="w-12 h-12 bg-tertiary/10 rounded-xl flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-tertiary">map</span>
+</div>
+<h4 class="font-headline-md text-headline-md mb-xs">The Cartographer</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">Specializes in geographic context and local navigation.</p>
+<div class="flex items-center gap-xs">
+<div class="h-1.5 flex-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[92%]"></div>
+</div>
+<span class="font-label-caps text-[10px] text-tertiary">LVL 92</span>
+</div>
+</div>
+<!-- Agent Card 4: Concierge -->
+<div class="glass-card p-md rounded-2xl border-white/40 hover:-translate-y-2 transition-transform duration-300">
+<div class="w-12 h-12 bg-on-surface/5 rounded-xl flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-on-surface">support_agent</span>
+</div>
+<h4 class="font-headline-md text-headline-md mb-xs">The Liaison</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">24/7 dedicated human-like support for emergency rebooking.</p>
+<div class="flex items-center gap-xs">
+<div class="h-1.5 flex-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-on-surface w-[99%]"></div>
+</div>
+<span class="font-label-caps text-[10px] text-on-surface">ACTIVE</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-xl px-gutter max-w-container-max mx-auto text-center relative">
+<div class="absolute inset-0 flex items-center justify-center -z-10">
+<div class="w-[80%] aspect-video bg-gradient-to-r from-primary/10 to-tertiary/10 rounded-full blur-[100px]"></div>
+</div>
+<div class="glass-card rounded-[40px] p-xl space-y-md border-white/50">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg">Ready for the Future of Travel?</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Join 50,000+ elite travelers using TripGenei AI to optimize their global adventures.</p>
+<div class="flex flex-wrap justify-center gap-md pt-md">
+<button class="bg-primary text-on-primary px-xl py-md rounded-full font-headline-md shadow-xl hover:shadow-primary/20 hover:-translate-y-1 transition-all">
+                        GET STARTED FREE
+                    </button>
+<button class="bg-white border border-outline-variant text-on-surface px-xl py-md rounded-full font-headline-md hover:bg-surface-container transition-all">
+                        BOOK A DEMO
+                    </button>
+</div>
+<p class="font-label-caps text-label-caps text-outline mt-sm">NO CREDIT CARD REQUIRED • CANCEL ANYTIME</p>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface py-xl border-t border-outline-variant/20 px-gutter">
+<div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-4 gap-xl">
+<div class="space-y-md">
+<img alt="TripGenei AI Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6c8tTZwAzJl5AqAoMd1zyESe50KHSoJ2GHEy0oVRetnw9R_z6YlG_Ax7qAbQZJquDWF1wwzBHPR7Zo5yk-K4chaIxGT958J55vVRfqDD-O7xGa558Ok-TZWr6L1NIjbfTsugZe9cR_IpUjEiivR1GLcX1ARbRBA0eM6Wbwu5cya6eRL1mInu11EeF_3UOMu_0xSfgDTNmdNqBCyAkYsEZhCD9XTtqUXUQwv3OAGPTgsFtI9W0yryHLN7IqfJWFd9sBxe24jLOOK4"/>
+<p class="font-body-md text-body-md text-on-surface-variant">The intelligent operating system for premium global travel experiences.</p>
+<div class="flex gap-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center hover:bg-primary/10 transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-sm">language</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center hover:bg-primary/10 transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-sm">share</span>
+</div>
+</div>
+</div>
+<div class="space-y-md">
+<h5 class="font-headline-md text-headline-md text-on-surface">Product</h5>
+<nav class="flex flex-col gap-xs">
+<a class="font-body-md text-on-surface-variant hover:text-primary" href="#">AI Agents</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary" href="#">Pricing</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary" href="#">API Access</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary" href="#">Enterprise</a>
+</nav>
+</div>
+<div class="space-y-md">
+<h5 class="font-headline-md text-headline-md text-on-surface">Resources</h5>
+<nav class="flex flex-col gap-xs">
+<a class="font-body-md text-on-surface-variant hover:text-primary" href="#">Documentation</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary" href="#">Travel Guides</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary" href="#">Community</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary" href="#">Support</a>
+</nav>
+</div>
+<div class="space-y-md">
+<h5 class="font-headline-md text-headline-md text-on-surface">Newsletter</h5>
+<p class="font-body-md text-on-surface-variant">Weekly AI travel insights delivered to your inbox.</p>
+<div class="flex gap-2 p-1 bg-surface-container rounded-lg border border-outline-variant">
+<input class="bg-transparent border-none focus:ring-0 flex-1 px-sm font-body-md" placeholder="Email address" type="email"/>
+<button class="bg-primary text-on-primary px-sm py-2 rounded-md font-label-caps text-label-caps">JOIN</button>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto mt-xl pt-md border-t border-outline-variant/20 flex flex-col md:flex-row justify-between items-center gap-md">
+<p class="font-label-caps text-label-caps text-outline">© 2024 TRIPGENEI AI INC. ALL RIGHTS RESERVED.</p>
+<div class="flex gap-md font-label-caps text-label-caps text-outline">
+<a class="hover:text-primary" href="#">PRIVACY</a>
+<a class="hover:text-primary" href="#">TERMS</a>
+<a class="hover:text-primary" href="#">SECURITY</a>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interaction for input box
+        const input = document.getElementById('ai-input');
+        input.addEventListener('focus', () => {
+            input.parentElement.parentElement.classList.add('ring-4', 'ring-primary/10');
+        });
+        input.addEventListener('blur', () => {
+            input.parentElement.parentElement.classList.remove('ring-4', 'ring-primary/10');
+        });
+
+        // Interactive cursor or subtle parallax can be added here
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            // Subtle motion logic here
+        });
+    </script>
+</body></html>
