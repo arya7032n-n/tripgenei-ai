@@ -120,7 +120,6 @@ class BaseAgent:
                 if attempt == max_retries:
                     logger.error(f"Error in {self.__class__.__name__} after max retries. Using robust fallback.")
                     try:
-                        import json
                         partial_data = json.loads(raw_response)
                         for field_name, field_info in response_model.model_fields.items():
                             if field_name not in partial_data:
