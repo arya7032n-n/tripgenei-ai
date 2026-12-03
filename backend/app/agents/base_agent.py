@@ -109,7 +109,7 @@ class BaseAgent:
                         if attempt + 1 < len(models_to_try):
                             logger.warning(f"API Error on {current_model}! Switching to fallback model {models_to_try[attempt + 1]}...")
                         else:
-                            sleep_time = 10 * (2 ** (attempt - len(models_to_try) + 1))
+                            sleep_time = 2 * (2 ** (attempt - len(models_to_try) + 1))
                             logger.warning(f"API Error hit! Sleeping for {sleep_time} seconds before retrying...")
                             time.sleep(sleep_time)
                         continue

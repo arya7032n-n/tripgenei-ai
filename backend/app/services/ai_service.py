@@ -29,7 +29,7 @@ class AIService:
             if not base_url:
                 logger.warning("OPENAI_BASE_URL is missing! Defaulting to OpenAI production.")
                 
-            timeout = int(os.getenv("REQUEST_TIMEOUT", "60"))
+            timeout = int(os.getenv("REQUEST_TIMEOUT", "25"))
                 
             import httpx
             http_client = httpx.Client(trust_env=False)
@@ -68,4 +68,4 @@ class AIService:
         
     @classmethod
     def get_max_tokens(cls) -> int:
-        return int(os.getenv("MAX_TOKENS", "4096"))
+        return int(os.getenv("MAX_TOKENS", "2048"))
