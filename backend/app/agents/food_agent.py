@@ -36,7 +36,7 @@ class FoodAgent(BaseAgent):
         if not budget_plan.food_budget:
             raise ValueError("Missing food budget in BudgetPlan.")
 
-        user_prompt = f"TripContext:\n{trip_context.model_dump_json(indent=2)}\n\nBudgetPlan:\n{budget_plan.model_dump_json(indent=2)}\n\nWeatherReport:\n{weather_report.model_dump_json(indent=2)}\n\nStayRecommendation:\n{stay_recommendation.model_dump_json(indent=2)}\n\nPlease recommend the best food strategy in structured FoodRecommendation format."
+        user_prompt = f"TripContext:\n{trip_context.model_dump_json()}\n\nBudgetPlan:\n{budget_plan.model_dump_json()}\n\nWeatherReport:\n{weather_report.model_dump_json()}\n\nStayRecommendation:\n{stay_recommendation.model_dump_json()}\n\nPlease recommend the best food strategy in structured FoodRecommendation format."
         
         max_retries = 2
         attempts = 0
