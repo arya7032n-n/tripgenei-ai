@@ -102,8 +102,8 @@ class BaseAgent:
                 error_msg = str(e)
                 logger.warning(f"Validation or API failed in {self.__class__.__name__} on attempt {attempt+1}: {error_msg}")
                 
-                # Handle 429 Rate Limit, Timeouts, Auth Errors, 404 Model Unavailable
-                if "429" in error_msg or "RESOURCE_EXHAUSTED" in error_msg or "timeout" in error_msg.lower() or "401" in error_msg or "400" in error_msg or "404" in error_msg:
+                # Handle 429 Rate Limit, Timeouts, Auth Errors, 404 Model Unavailable, Empty/Invalid JSON
+                if isinstance(e, json.JSONDecodeError) or "429" in error_msg or "RESOURCE_EXHAUSTED" in error_msg or "timeout" in error_msg.lower() or "401" in error_msg or "400" in error_msg or "404" in error_msg:
                     if attempt < max_retries:
                         # If we have another fallback model to try, switch immediately; otherwise backoff
                         if attempt + 1 < len(models_to_try):
