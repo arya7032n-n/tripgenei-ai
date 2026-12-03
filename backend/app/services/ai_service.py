@@ -45,15 +45,20 @@ class AIService:
         return cls._client
 
     @classmethod
+    def _env_path(cls) -> str:
+        from pathlib import Path
+        return str(Path(__file__).resolve().parents[2] / ".env")
+
+    @classmethod
     def get_model_name(cls) -> str:
         from dotenv import dotenv_values
-        config = dotenv_values(".env")
+        config = dotenv_values(cls._env_path())
         return config.get("MODEL_NAME", os.getenv("MODEL_NAME", "gpt-4o-mini"))
 
     @classmethod
     def get_fallback_models(cls) -> list[str]:
         from dotenv import dotenv_values
-        config = dotenv_values(".env")
+        config = dotenv_values(cls._env_path())
         raw = config.get("FALLBACK_MODELS", os.getenv("FALLBACK_MODELS", ""))
         return [m.strip() for m in raw.split(",") if m.strip()]
         
