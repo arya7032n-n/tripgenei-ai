@@ -15,12 +15,37 @@ class BaseAgent:
         self.temperature = AIService.get_temperature()
         self.max_tokens = AIService.get_max_tokens()
 
+    @staticmethod
+    def _normalize_fields(data: dict, response_model: Type[T]) -> dict:
+        """Coerce common LLM type mismatches (e.g. str or list[dict] for list[str]) before validation."""
+        from typing import get_origin, get_args
+        for field_name, field_info in response_model.model_fields.items():
+            if field_name not in data:
+                continue
+            val = data[field_name]
+            origin = get_origin(field_info.annotation)
+            if origin is list or field_info.annotation is list:
+                args = get_args(field_info.annotation)
+                item_is_str = (not args) or (args[0] is str)
+                if isinstance(val, str):
+                    data[field_name] = [val] if val.strip() else []
+                elif isinstance(val, list) and item_is_str:
+                    data[field_name] = [
+                        ", ".join(f"{k}: {v}" for k, v in item.items()) if isinstance(item, dict) else str(item)
+                        for item in val
+                    ]
+        return data
+
     def execute_prompt(self, system_prompt: str, user_prompt: str, response_model: Type[T]) -> T:
         schema = response_model.model_json_schema()
         schema_fields = []
         for name, props in schema.get("properties", {}).items():
             req = " (REQUIRED)" if name in schema.get("required", []) else ""
-            schema_fields.append(f'"{name}": <{props.get("type", "string")}>{req}')
+            field_type = props.get("type", "string")
+            if field_type == "array":
+                item_type = props.get("items", {}).get("type", "string")
+                field_type = f"array of {item_type}s"
+            schema_fields.append(f'"{name}": <{field_type}>{req}')
         simplified_schema = "{\n  " + ",\n  ".join(schema_fields) + "\n}"
         
         full_system_prompt = f"{system_prompt}\n\nCRITICAL INSTRUCTION: You MUST return a single JSON object containing EXACTLY these keys and correct data types:\n{simplified_schema}\n\nDo NOT wrap the JSON in markdown code blocks. Return ONLY the raw JSON object."
@@ -30,15 +55,17 @@ class BaseAgent:
             {"role": "user", "content": user_prompt}
         ]
         
-        max_retries = 3
+        models_to_try = [self.model] + [m for m in AIService.get_fallback_models() if m != self.model]
+        max_retries = max(3, len(models_to_try) - 1)
         for attempt in range(max_retries + 1):
+            current_model = models_to_try[min(attempt, len(models_to_try) - 1)]
             try:
-                logger.info(f"Agent {self.__class__.__name__} executing prompt (Attempt {attempt+1}/{max_retries+1}) on model {self.model}.")
+                logger.info(f"Agent {self.__class__.__name__} executing prompt (Attempt {attempt+1}/{max_retries+1}) on model {current_model}.")
                 
                 start_time = time.time()
                 
                 response = self.client.chat.completions.create(
-                    model=self.model,
+                    model=current_model,
                     messages=messages,
                     temperature=self.temperature,
                     max_tokens=self.max_tokens
@@ -60,8 +87,11 @@ class BaseAgent:
                 elif raw_response.startswith("```"):
                     raw_response = raw_response.split("```")[1].split("```")[0].strip()
                 
-                # Parse strictly into the pydantic model
-                parsed_data = response_model.model_validate_json(raw_response)
+                # Parse and normalize into the pydantic model
+                raw_dict = json.loads(raw_response)
+                if isinstance(raw_dict, dict):
+                    raw_dict = self._normalize_fields(raw_dict, response_model)
+                parsed_data = response_model.model_validate(raw_dict)
                 logger.info(f"Agent {self.__class__.__name__} finished successfully.")
                 return parsed_data
             except Exception as e:
@@ -74,10 +104,14 @@ class BaseAgent:
                 
                 # Handle 429 Rate Limit, Timeouts, Auth Errors
                 if "429" in error_msg or "RESOURCE_EXHAUSTED" in error_msg or "timeout" in error_msg.lower() or "401" in error_msg or "400" in error_msg:
-                    sleep_time = 10 * (2 ** attempt) # Exponential backoff: 10s, 20s, 40s
                     if attempt < max_retries:
-                        logger.warning(f"API Error hit! Sleeping for {sleep_time} seconds before retrying...")
-                        time.sleep(sleep_time)
+                        # If we have another fallback model to try, switch immediately; otherwise backoff
+                        if attempt + 1 < len(models_to_try):
+                            logger.warning(f"API Error on {current_model}! Switching to fallback model {models_to_try[attempt + 1]}...")
+                        else:
+                            sleep_time = 10 * (2 ** (attempt - len(models_to_try) + 1))
+                            logger.warning(f"API Error hit! Sleeping for {sleep_time} seconds before retrying...")
+                            time.sleep(sleep_time)
                         continue
                     else:
                         raise RuntimeError(f"{self.__class__.__name__} failed due to API Error. Original error: {error_msg}")

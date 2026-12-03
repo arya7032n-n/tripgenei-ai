@@ -49,6 +49,13 @@ class AIService:
         from dotenv import dotenv_values
         config = dotenv_values(".env")
         return config.get("MODEL_NAME", os.getenv("MODEL_NAME", "gpt-4o-mini"))
+
+    @classmethod
+    def get_fallback_models(cls) -> list[str]:
+        from dotenv import dotenv_values
+        config = dotenv_values(".env")
+        raw = config.get("FALLBACK_MODELS", os.getenv("FALLBACK_MODELS", ""))
+        return [m.strip() for m in raw.split(",") if m.strip()]
         
     @classmethod
     def get_temperature(cls) -> float:
